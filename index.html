@@ -2270,15 +2270,16 @@
                 return;
             }
 
-            hintEl.classList.add('hidden');
             btnWrap.classList.remove('hidden');
             btnWrap.innerHTML = '';
 
             try {
+                // Jangan set hd: 'belajar.id' karena domain root belajar.id mengarahkan SSO ke rumah.staging.belajar.id.
+                // Biarkan Google Account Picker standar terbuka dalam mode popup; validasi ketat *.belajar.id tetap dijalankan di Kode.gs.
                 window.google.accounts.id.initialize({
                     client_id: clientId,
                     callback: handleGoogleCredentialResponse,
-                    hd: 'belajar.id',
+                    ux_mode: 'popup',
                     auto_select: false,
                     cancel_on_tap_outside: true
                 });
@@ -2292,6 +2293,8 @@
                     locale: 'id',
                     width: Math.min(360, Math.max(240, (btnWrap.parentElement && btnWrap.parentElement.clientWidth) || 320))
                 });
+                hintEl.classList.remove('hidden');
+                hintEl.innerHTML = 'Pilih akun <strong>@guru.smk.belajar.id</strong> / <strong>*.belajar.id</strong> Anda pada jendela Google.';
             } catch (err) {
                 console.warn('Google Sign-In init gagal:', err);
                 btnWrap.classList.add('hidden');
