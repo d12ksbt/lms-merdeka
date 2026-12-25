@@ -8,7 +8,7 @@
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
     <meta name="apple-mobile-web-app-title" content="MerdekaLMS">
-    <title>Merdeka LMS</br></title>SMK Negeri 1 Mondokan</title>
+    <title>MerdekaLMS — SMK Negeri 1 Mondokan</title>
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -388,16 +388,31 @@
             background-color: rgba(3, 105, 161, 0.24) !important;
         }
 
+        html.theme-dark .hover\:bg-sky-50:hover,
         html.theme-dark .hover\:bg-sky-100:hover {
-            background-color: rgba(3, 105, 161, 0.38) !important;
+            background-color: rgba(3, 105, 161, 0.34) !important;
         }
 
+        html.theme-dark .group:hover .group-hover\:text-sky-700 {
+            color: #7dd3fc !important;
+        }
+
+        html.theme-dark .group:hover .group-hover\:text-\[\#217346\] {
+            color: #4ade80 !important;
+        }
+
+        html.theme-dark .group:hover .group-hover\:text-indigo-700 {
+            color: #c7d2fe !important;
+        }
+
+        html.theme-dark .border-sky-200,
         html.theme-dark .border-sky-300 {
             border-color: #075985 !important;
         }
 
         html.theme-dark .text-sky-700,
-        html.theme-dark .text-sky-800 {
+        html.theme-dark .text-sky-800,
+        html.theme-dark .text-sky-900 {
             color: #7dd3fc !important;
         }
 
@@ -405,12 +420,19 @@
             background-color: rgba(67, 56, 202, 0.26) !important;
         }
 
+        html.theme-dark .hover\:bg-indigo-50:hover {
+            background-color: rgba(67, 56, 202, 0.36) !important;
+        }
+
+        html.theme-dark .border-indigo-200,
         html.theme-dark .border-indigo-300 {
             border-color: #4338ca !important;
         }
 
-        html.theme-dark .text-indigo-800 {
-            color: #a5b4fc !important;
+        html.theme-dark .text-indigo-700,
+        html.theme-dark .text-indigo-800,
+        html.theme-dark .text-indigo-900 {
+            color: #c7d2fe !important;
         }
 
         html.theme-dark .bg-purple-50 {
@@ -677,7 +699,7 @@
                 </div>
             </div>
 
-            <!-- Form Login -->
+            <!-- Panel Login Utama (3 Pilihan Peran: Siswa, Guru belajar.id, Administrator) -->
             <div class="p-5">
                 <div
                     class="mb-4 pb-3 border-b border-slate-200 flex items-center justify-between text-[11px] text-slate-600">
@@ -686,49 +708,185 @@
                         id="login-semester-badge">2026/2027 Ganjil</span>
                 </div>
 
-                <form id="login-form" onsubmit="handleLogin(event)" class="space-y-3">
-                    <div>
-                        <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Email / NIP / Username
-                            Admin / NISN Siswa</label>
-                        <input type="text" id="login-email" required placeholder="Masukkan Email, NIP, Admin, atau NISN"
-                            class="w-full px-3 py-2 text-xs flat-input">
+                <!-- 0. PILIHAN PERAN LOGIN (DEFAULT LANDING) -->
+                <div id="role-picker-panel" class="space-y-3">
+                    <div class="text-center pb-1">
+                        <div class="text-xs font-bold text-slate-800 uppercase tracking-wide">Pilih Peran Masuk</div>
+                        <p class="text-[11px] text-slate-500 mt-0.5">Silakan pilih jenis akun Anda di SMK Negeri 1 Mondokan</p>
                     </div>
-                    <div>
-                        <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Kata Sandi</label>
-                        <div class="relative">
-                            <input type="password" id="login-password" required placeholder="Masukkan kata sandi"
-                                class="w-full pl-3 pr-9 py-2 text-xs flat-input">
-                            <button type="button" id="toggle-password-btn" onclick="togglePasswordVisibility()"
-                                class="absolute inset-y-0 right-0 px-2.5 flex items-center text-slate-500 hover:text-[#217346] transition"
-                                title="Tampilkan kata sandi" aria-label="Tampilkan kata sandi" aria-pressed="false">
-                                <span id="login-pass-eye-show" class="flex items-center">
-                                    <i data-lucide="eye" class="w-4 h-4"></i>
-                                </span>
-                                <span id="login-pass-eye-hide" class="hidden flex items-center">
-                                    <i data-lucide="eye-off" class="w-4 h-4"></i>
-                                </span>
-                            </button>
+
+                    <div class="space-y-2">
+                        <!-- Pilihan 1: Login Siswa -->
+                        <button type="button" id="btn-choose-siswa" onclick="switchLoginMode('siswa')"
+                            class="w-full p-3 bg-white hover:bg-sky-50 border border-slate-300 hover:border-sky-600 rounded-[2px] text-left transition flex items-center gap-3 group">
+                            <div class="w-9 h-9 bg-sky-50 border border-sky-200 text-sky-700 flex items-center justify-center rounded-[2px] shrink-0">
+                                <i data-lucide="user-round" class="w-4 h-4"></i>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <div class="text-xs font-bold text-slate-800 group-hover:text-sky-700">Login Siswa</div>
+                                <div class="text-[11px] text-slate-500 truncate">Masuk menggunakan NISN / Username &amp; Kata Sandi</div>
+                            </div>
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-sky-700 shrink-0"></i>
+                        </button>
+
+                        <!-- Pilihan 2: Login Guru (belajar.id) -->
+                        <button type="button" id="btn-choose-guru" onclick="switchLoginMode('guru')"
+                            class="w-full p-3 bg-white hover:bg-[#eef7f1] border border-slate-300 hover:border-[#217346] rounded-[2px] text-left transition flex items-center gap-3 group">
+                            <div class="w-9 h-9 bg-[#e6f4ea] border border-[#a3cfbb] text-[#217346] flex items-center justify-center rounded-[2px] shrink-0">
+                                <i data-lucide="graduation-cap" class="w-4 h-4"></i>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <div class="text-xs font-bold text-slate-800 group-hover:text-[#217346]">Login Guru</div>
+                                <div class="text-[11px] text-slate-500 truncate">Masuk menggunakan akun Google <strong>belajar.id</strong></div>
+                            </div>
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-[#217346] shrink-0"></i>
+                        </button>
+
+                        <!-- Pilihan 3: Login Administrator -->
+                        <button type="button" id="btn-choose-admin" onclick="switchLoginMode('admin')"
+                            class="w-full p-3 bg-white hover:bg-indigo-50 border border-slate-300 hover:border-indigo-600 rounded-[2px] text-left transition flex items-center gap-3 group">
+                            <div class="w-9 h-9 bg-indigo-50 border border-indigo-200 text-indigo-700 flex items-center justify-center rounded-[2px] shrink-0">
+                                <i data-lucide="shield-check" class="w-4 h-4"></i>
+                            </div>
+                            <div class="min-w-0 flex-1">
+                                <div class="text-xs font-bold text-slate-800 group-hover:text-indigo-700">Login Administrator</div>
+                                <div class="text-[11px] text-slate-500 truncate">Khusus Admin sekolah (Username &amp; Kata Sandi)</div>
+                            </div>
+                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-indigo-700 shrink-0"></i>
+                        </button>
+                    </div>
+                </div>
+
+                <!-- 1. PANEL LOGIN SISWA (NISN / USERNAME + KATA SANDI) -->
+                <div id="siswa-login-panel" class="hidden space-y-3">
+                    <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-200">
+                        <div class="flex items-center gap-1.5 text-xs font-bold text-sky-800">
+                            <i data-lucide="user-round" class="w-4 h-4 text-sky-700"></i>
+                            <span>Login Siswa</span>
+                        </div>
+                        <button type="button" onclick="switchLoginMode('picker')"
+                            class="px-2 py-1 text-[11px] font-semibold text-slate-600 hover:text-[#217346] border border-slate-300 bg-white hover:bg-[#eef7f1] rounded-[2px] transition flex items-center gap-1">
+                            <i data-lucide="arrow-left" class="w-3 h-3"></i> Kembali
+                        </button>
+                    </div>
+
+                    <div class="p-2.5 bg-sky-50 border border-sky-200 rounded-[2px] text-[11px] text-sky-900 leading-relaxed">
+                        Masuk menggunakan <strong>NISN / Username</strong> dan <strong>Kata Sandi</strong> yang diberikan sekolah.
+                    </div>
+
+                    <form id="siswa-login-form" onsubmit="handleSiswaLogin(event)" class="space-y-3">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">NISN / Username Siswa</label>
+                            <input type="text" id="siswa-login-identifier" required placeholder="Contoh: 0081234561"
+                                class="w-full px-3 py-2 text-xs flat-input">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Kata Sandi</label>
+                            <div class="relative">
+                                <input type="password" id="siswa-login-password" required placeholder="Masukkan kata sandi siswa"
+                                    class="w-full pl-3 pr-9 py-2 text-xs flat-input">
+                                <button type="button" id="toggle-siswa-password-btn" onclick="toggleSiswaPasswordVisibility()"
+                                    class="absolute inset-y-0 right-0 px-2.5 flex items-center text-slate-500 hover:text-[#217346] transition"
+                                    title="Tampilkan kata sandi" aria-label="Tampilkan kata sandi" aria-pressed="false">
+                                    <span id="siswa-pass-eye-show" class="flex items-center">
+                                        <i data-lucide="eye" class="w-4 h-4"></i>
+                                    </span>
+                                    <span id="siswa-pass-eye-hide" class="hidden flex items-center">
+                                        <i data-lucide="eye-off" class="w-4 h-4"></i>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                        <label class="flex items-center gap-2 cursor-pointer select-none pt-0.5">
+                            <input type="checkbox" id="siswa-login-remember" checked class="accent-[#217346] w-3.5 h-3.5">
+                            <span class="text-xs text-slate-600">Tetap masuk otomatis (Auto Login)</span>
+                        </label>
+                        <button type="submit"
+                            class="w-full py-2 px-4 bg-[#217346] hover:bg-[#185c37] text-white font-bold text-xs uppercase tracking-wider rounded-[2px] transition flex items-center justify-center gap-2">
+                            <i data-lucide="log-in" class="w-4 h-4"></i> Masuk Siswa
+                        </button>
+                    </form>
+                </div>
+
+                <!-- 2. PANEL LOGIN GURU (KHUSUS AKUN GOOGLE belajar.id) -->
+                <div id="guru-login-panel" class="hidden space-y-3.5">
+                    <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-200">
+                        <div class="flex items-center gap-1.5 text-xs font-bold text-[#217346]">
+                            <i data-lucide="graduation-cap" class="w-4 h-4 text-[#217346]"></i>
+                            <span>Login Guru (belajar.id)</span>
+                        </div>
+                        <button type="button" onclick="switchLoginMode('picker')"
+                            class="px-2 py-1 text-[11px] font-semibold text-slate-600 hover:text-[#217346] border border-slate-300 bg-white hover:bg-[#eef7f1] rounded-[2px] transition flex items-center gap-1">
+                            <i data-lucide="arrow-left" class="w-3 h-3"></i> Kembali
+                        </button>
+                    </div>
+
+                    <div class="p-3 bg-[#f5fbf7] border border-[#a3cfbb] rounded-[2px] text-[11px] text-slate-700 leading-relaxed">
+                        Guru SMK Negeri 1 Mondokan masuk menggunakan akun Google <strong>@guru.smk.belajar.id</strong>. Akun guru baru akan terdaftar otomatis saat login pertama.
+                    </div>
+
+                    <div id="google-signin-section" class="space-y-2.5">
+                        <div id="google-signin-btn" class="flex justify-center min-h-[44px]"></div>
+                        <div id="google-signin-hint"
+                            class="hidden p-2.5 bg-[#f8fafc] border border-slate-300 text-[11px] text-slate-600 text-center leading-relaxed rounded-[2px]">
                         </div>
                     </div>
-                    <label class="flex items-center gap-2 cursor-pointer select-none pt-0.5">
+
+                    <label class="flex items-center justify-center gap-2 cursor-pointer select-none pt-0.5">
                         <input type="checkbox" id="login-remember" checked class="accent-[#217346] w-3.5 h-3.5">
                         <span class="text-xs text-slate-600">Tetap masuk otomatis (Auto Login)</span>
                     </label>
-                    <button type="submit"
-                        class="w-full py-2 px-4 bg-[#217346] hover:bg-[#185c37] text-white font-bold text-xs uppercase tracking-wider rounded-[2px] transition flex items-center justify-center gap-2">
-                        <i data-lucide="log-in" class="w-4 h-4"></i> Masuk Sistem
-                    </button>
-                </form>
+                </div>
 
-                <!-- Login Google (Akun belajar.id) -->
-                <div id="google-signin-section" class="mt-4 pt-3.5 border-t border-slate-200 space-y-2.5">
-                    <div class="text-center text-[10px] font-bold uppercase tracking-wider text-slate-500">
-                        Atau Masuk dengan Akun belajar.id
+                <!-- 3. PANEL LOGIN KHUSUS ADMINISTRATOR (STRICT ROLE = ADMIN) -->
+                <div id="admin-login-panel" class="hidden space-y-3">
+                    <div class="flex items-center justify-between gap-2 pb-2 border-b border-slate-200">
+                        <div class="flex items-center gap-1.5 text-xs font-bold text-indigo-800">
+                            <i data-lucide="shield-check" class="w-4 h-4 text-indigo-700"></i>
+                            <span>Login Administrator</span>
+                        </div>
+                        <button type="button" onclick="switchLoginMode('picker')"
+                            class="px-2 py-1 text-[11px] font-semibold text-slate-600 hover:text-[#217346] border border-slate-300 bg-white hover:bg-[#eef7f1] rounded-[2px] transition flex items-center gap-1">
+                            <i data-lucide="arrow-left" class="w-3 h-3"></i> Kembali
+                        </button>
                     </div>
-                    <div id="google-signin-btn" class="flex justify-center min-h-[40px]"></div>
-                    <div id="google-signin-hint"
-                        class="hidden p-2.5 bg-[#f8fafc] border border-slate-300 text-[11px] text-slate-600 text-center leading-relaxed rounded-[2px]">
+
+                    <div class="p-2.5 bg-indigo-50 border border-indigo-200 rounded-[2px] text-[11px] text-indigo-900 leading-relaxed">
+                        Halaman ini hanya dapat dimasuki oleh akun dengan peran <strong>Administrator</strong> di database.
                     </div>
+
+                    <form id="admin-login-form" onsubmit="handleAdminLogin(event)" class="space-y-3">
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Username / Email Administrator</label>
+                            <input type="text" id="admin-login-email" required placeholder="Masukkan username atau email admin"
+                                class="w-full px-3 py-2 text-xs flat-input">
+                        </div>
+                        <div>
+                            <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Kata Sandi Administrator</label>
+                            <div class="relative">
+                                <input type="password" id="admin-login-password" required placeholder="Masukkan kata sandi admin"
+                                    class="w-full pl-3 pr-9 py-2 text-xs flat-input">
+                                <button type="button" id="toggle-admin-password-btn" onclick="toggleAdminPasswordVisibility()"
+                                    class="absolute inset-y-0 right-0 px-2.5 flex items-center text-slate-500 hover:text-[#217346] transition"
+                                    title="Tampilkan kata sandi" aria-label="Tampilkan kata sandi" aria-pressed="false">
+                                    <span id="admin-pass-eye-show" class="flex items-center">
+                                        <i data-lucide="eye" class="w-4 h-4"></i>
+                                    </span>
+                                    <span id="admin-pass-eye-hide" class="hidden flex items-center">
+                                        <i data-lucide="eye-off" class="w-4 h-4"></i>
+                                    </span>
+                                </button>
+                            </div>
+                        </div>
+                        <label class="flex items-center gap-2 cursor-pointer select-none pt-0.5">
+                            <input type="checkbox" id="admin-login-remember" checked class="accent-[#217346] w-3.5 h-3.5">
+                            <span class="text-xs text-slate-600">Tetap masuk otomatis (Auto Login)</span>
+                        </label>
+                        <button type="submit"
+                            class="w-full py-2 px-4 bg-[#217346] hover:bg-[#185c37] text-white font-bold text-xs uppercase tracking-wider rounded-[2px] transition flex items-center justify-center gap-2">
+                            <i data-lucide="log-in" class="w-4 h-4"></i> Masuk Administrator
+                        </button>
+                    </form>
                 </div>
             </div>
         </div>
@@ -781,13 +939,13 @@
                         <div id="user-sub" class="text-[11px] text-slate-500 truncate">Info</div>
                     </div>
                 </div>
-                <div class="grid grid-cols-2 gap-1.5 mb-1.5">
-                    <button onclick="syncDataManual()"
+                <div id="sidebar-action-grid" class="grid grid-cols-2 gap-1.5 mb-1.5">
+                    <button id="btn-sidebar-sync" onclick="syncDataManual()"
                         class="py-1.5 px-2 bg-white border border-slate-300 hover:bg-slate-100 text-[11px] font-semibold text-slate-700 flex items-center justify-center gap-1 rounded-[2px] transition">
                         <i data-lucide="refresh-cw" class="w-3 h-3 text-[#217346]"></i> Muat Ulang
                     </button>
-                    <button onclick="openChangePasswordModal()"
-                        class="py-1.5 px-2 bg-white border border-slate-300 hover:bg-[#eef7f1] hover:border-[#217346] text-[11px] font-semibold text-slate-700 flex items-center justify-center gap-1 rounded-[2px] transition">
+                    <button id="btn-change-password" onclick="openChangePasswordModal()"
+                        class="hidden py-1.5 px-2 bg-white border border-slate-300 hover:bg-[#eef7f1] hover:border-[#217346] text-[11px] font-semibold text-slate-700 flex items-center justify-center gap-1 rounded-[2px] transition">
                         <i data-lucide="key-round" class="w-3 h-3 text-[#217346]"></i> Ganti Sandi
                     </button>
                 </div>
@@ -1047,19 +1205,19 @@
             ],
             master_rombel: ['X-TKJ-1', 'X-TKJ-2', 'X-TKR-1', 'XI-TKJ-1', 'XI-TKR-1', 'XII-TKJ-1'],
             users: [
-                { id: 'ADM-01', nip: 'admin', nama: 'Administrator LMS', email: 'admin@smkn1mondokan.sch.id', password: 'admin123', role: 'admin' },
-                { id: 'GRU-01', nip: '198705122015031001', nama: 'Budi Santoso, S.Pd.', email: 'budi@smkn1mondokan.sch.id', password: '123456', role: 'guru' },
-                { id: 'GRU-02', nip: '199008212018022004', nama: 'Siti Aminah, M.Pd.', email: 'siti@smkn1mondokan.sch.id', password: '123456', role: 'guru' }
+                { id: 'ADM-01', nip: 'admin', nama: 'Administrator LMS', email: 'admin@smkn1mondokan.sch.id', password: 'admin123', role: 'admin', foto_url: '', last_login: '' },
+                { id: 'GRU-01', nip: '198705122015031001', nama: 'Didik Subroto', email: 'didiksubroto86@guru.smk.belajar.id', role: 'guru', foto_url: '', last_login: '' },
+                { id: 'GRU-02', nip: '199008212018022004', nama: 'Siti Aminah, M.Pd.', email: 'siti@guru.smk.belajar.id', role: 'guru', foto_url: '', last_login: '' }
             ],
             master_siswa: [
-                { nisn: '0081234561', nama: 'Andi Pratama', rombel: 'X-TKJ-1', password: '123456' },
-                { nisn: '0081234562', nama: 'Citra Lestari', rombel: 'X-TKJ-1', password: '123456' },
-                { nisn: '0081234563', nama: 'Dimas Saputra', rombel: 'X-TKJ-1', password: '123456' },
-                { nisn: '0081234564', nama: 'Eka Putri Rahayu', rombel: 'X-TKJ-2', password: '123456' },
-                { nisn: '0081234565', nama: 'Fajar Nugroho', rombel: 'X-TKJ-2', password: '123456' },
-                { nisn: '0081234566', nama: 'Gita Maharani', rombel: 'X-TKR-1', password: '123456' },
-                { nisn: '0081234567', nama: 'Hendra Wijaya', rombel: 'XI-TKJ-1', password: '123456' },
-                { nisn: '0081234568', nama: 'Indah Permata Sari', rombel: 'XII-TKJ-1', password: '123456' }
+                { nisn: '0081234561', nama: 'Andi Pratama', rombel: 'X-TKJ-1', password: '123456', last_login: '' },
+                { nisn: '0081234562', nama: 'Citra Lestari', rombel: 'X-TKJ-1', password: '123456', last_login: '' },
+                { nisn: '0081234563', nama: 'Dimas Saputra', rombel: 'X-TKJ-1', password: '123456', last_login: '' },
+                { nisn: '0081234564', nama: 'Eka Putri Rahayu', rombel: 'X-TKJ-2', password: '123456', last_login: '' },
+                { nisn: '0081234565', nama: 'Fajar Nugroho', rombel: 'X-TKJ-2', password: '123456', last_login: '' },
+                { nisn: '0081234566', nama: 'Gita Maharani', rombel: 'X-TKR-1', password: '123456', last_login: '' },
+                { nisn: '0081234567', nama: 'Hendra Wijaya', rombel: 'XI-TKJ-1', password: '123456', last_login: '' },
+                { nisn: '0081234568', nama: 'Indah Permata Sari', rombel: 'XII-TKJ-1', password: '123456', last_login: '' }
             ],
             kelas_ampuan: [
                 { id_ampuan: 'AMP-101', id_semester: 'SEM-2026-1', id_guru: 'GRU-01', nama_mapel: 'Matematika', rombel: 'X-TKJ-1', fase: 'Kelas X (Fase E)' },
@@ -1544,7 +1702,7 @@
             toast.className = `pointer-events-auto border px-3 py-2.5 rounded-[2px] flex items-center gap-2 text-xs font-semibold shadow-sm fade-slide ${styles[type] || styles.info}`;
             toast.innerHTML = `
                 <i data-lucide="${icons[type] || 'info'}" class="w-4 h-4 shrink-0"></i>
-                <span class="flex-1 leading-snug">${message}</span>
+                <span class="flex-1 min-w-0 leading-snug break-words [overflow-wrap:anywhere]">${message}</span>
             `;
             container.appendChild(toast);
             if (window.lucide) lucide.createIcons();
@@ -1553,7 +1711,7 @@
                 toast.style.opacity = '0';
                 toast.style.transition = 'opacity 0.2s ease';
                 setTimeout(() => toast.remove(), 220);
-            }, 3000);
+            }, type === 'error' ? 5500 : 3000);
         }
 
         function openModal(title, htmlContent) {
@@ -1949,13 +2107,47 @@
         }
 
         // =====================================================================
-        // OTENTIKASI, AUTO LOGIN & PWA
+        // OTENTIKASI 3 PERAN (SISWA, GURU belajar.id, ADMINISTRATOR), AUTO LOGIN & PWA
         // =====================================================================
-        function togglePasswordVisibility(forceHidden = null) {
-            const input = document.getElementById('login-password');
-            const btn = document.getElementById('toggle-password-btn');
-            const eyeShow = document.getElementById('login-pass-eye-show');
-            const eyeHide = document.getElementById('login-pass-eye-hide');
+        function switchLoginMode(mode = 'picker') {
+            const pickerPanel = document.getElementById('role-picker-panel');
+            const siswaPanel = document.getElementById('siswa-login-panel');
+            const guruPanel = document.getElementById('guru-login-panel');
+            const adminPanel = document.getElementById('admin-login-panel');
+
+            if (mode !== 'siswa') {
+                toggleSiswaPasswordVisibility(true);
+                const sPass = document.getElementById('siswa-login-password');
+                if (sPass) sPass.value = '';
+            }
+            if (mode !== 'admin') {
+                toggleAdminPasswordVisibility(true);
+                const aPass = document.getElementById('admin-login-password');
+                if (aPass) aPass.value = '';
+            }
+
+            if (pickerPanel) pickerPanel.classList.toggle('hidden', mode !== 'picker');
+            if (siswaPanel) siswaPanel.classList.toggle('hidden', mode !== 'siswa');
+            if (guruPanel) guruPanel.classList.toggle('hidden', mode !== 'guru');
+            if (adminPanel) adminPanel.classList.toggle('hidden', mode !== 'admin');
+
+            if (mode === 'guru') {
+                initGoogleSignIn();
+            } else if (mode === 'siswa') {
+                const sId = document.getElementById('siswa-login-identifier');
+                if (sId) setTimeout(() => sId.focus(), 40);
+            } else if (mode === 'admin') {
+                const aId = document.getElementById('admin-login-email');
+                if (aId) setTimeout(() => aId.focus(), 40);
+            }
+            if (window.lucide) lucide.createIcons();
+        }
+
+        function togglePasswordFieldVisibility(inputId, btnId, showIconId, hideIconId, forceHidden = null) {
+            const input = document.getElementById(inputId);
+            const btn = document.getElementById(btnId);
+            const eyeShow = document.getElementById(showIconId);
+            const eyeHide = document.getElementById(hideIconId);
             if (!input) return;
 
             const shouldShow = forceHidden === true
@@ -1973,25 +2165,34 @@
             }
         }
 
-        async function handleLogin(e) {
+        function toggleSiswaPasswordVisibility(forceHidden = null) {
+            togglePasswordFieldVisibility('siswa-login-password', 'toggle-siswa-password-btn', 'siswa-pass-eye-show', 'siswa-pass-eye-hide', forceHidden);
+        }
+
+        function toggleAdminPasswordVisibility(forceHidden = null) {
+            togglePasswordFieldVisibility('admin-login-password', 'toggle-admin-password-btn', 'admin-pass-eye-show', 'admin-pass-eye-hide', forceHidden);
+        }
+
+        async function handleSiswaLogin(e) {
             e.preventDefault();
-            const identifier = document.getElementById('login-email').value.trim().toLowerCase();
-            const password = document.getElementById('login-password').value;
-            const remember = document.getElementById('login-remember').checked;
+            const identifier = document.getElementById('siswa-login-identifier').value.trim();
+            const password = document.getElementById('siswa-login-password').value;
+            const rememberEl = document.getElementById('siswa-login-remember');
+            const remember = rememberEl ? rememberEl.checked : true;
 
             setTopLoader(45, true);
-            setGlobalLoader(true, 'Memeriksa kredensial...');
+            setGlobalLoader(true, 'Memverifikasi akun siswa...');
 
             try {
                 if (API_URL && API_URL.trim() !== '') {
                     const res = await fetch(API_URL.trim(), {
                         method: 'POST',
                         headers: { 'Content-Type': 'text/plain;charset=utf-8' },
-                        body: JSON.stringify({ action: 'login', payload: { identifier, password } })
+                        body: JSON.stringify({ action: 'loginSiswa', payload: { identifier, password } })
                     });
-                    const result = await res.json();
-                    if (!result || result.status !== 'ok' || !result.user) {
-                        throw new Error((result && result.message) || 'Email/NIP/NISN atau kata sandi salah.');
+                    const result = await parseJsonResponseSafe(res);
+                    if (!result || result.status !== 'ok' || !result.user || String(result.user.role || '').toLowerCase() !== 'siswa') {
+                        throw new Error((result && result.message) || 'NISN atau kata sandi siswa salah.');
                     }
                     if (result.db) {
                         db = { ...db, ...result.db };
@@ -2000,28 +2201,15 @@
                     setTopLoader(100, true);
                     setTimeout(() => setTopLoader(0, false), 200);
                     setGlobalLoader(false);
-                    completeLogin({ ...result.user, token: result.token || '' }, remember, true);
+                    completeLogin({ ...result.user, role: 'siswa', token: result.token || '' }, remember, true);
                     return;
                 }
 
-                await new Promise(r => setTimeout(r, 250));
-                const staff = (db.users || []).find(u =>
-                    (
-                        String(u.email || '').trim().toLowerCase() === identifier ||
-                        String(u.nip || '').trim().toLowerCase() === identifier ||
-                        String(u.id || '').trim().toLowerCase() === identifier
-                    ) && String(u.password || '') === password
+                await new Promise(r => setTimeout(r, 200));
+                const siswa = (db.master_siswa || []).find(s =>
+                    String(s.nisn || '').trim().toLowerCase() === identifier.toLowerCase() &&
+                    String(s.password || '') === password
                 );
-                if (staff) {
-                    const resolvedRole = String(staff.role || 'guru').trim().toLowerCase() === 'admin' ? 'admin' : 'guru';
-                    setTopLoader(100, true);
-                    setTimeout(() => setTopLoader(0, false), 200);
-                    setGlobalLoader(false);
-                    completeLogin({ ...staff, role: resolvedRole }, remember, true);
-                    return;
-                }
-
-                const siswa = db.master_siswa.find(s => s.nisn === identifier && s.password === password);
                 if (siswa) {
                     setTopLoader(100, true);
                     setTimeout(() => setTopLoader(0, false), 200);
@@ -2030,7 +2218,64 @@
                     return;
                 }
 
-                throw new Error('Akun atau kata sandi tidak ditemukan.');
+                throw new Error('NISN atau kata sandi siswa salah.');
+            } catch (err) {
+                setTopLoader(0, false);
+                setGlobalLoader(false);
+                showToast(err.message, 'error');
+            }
+        }
+
+        async function handleAdminLogin(e) {
+            e.preventDefault();
+            const identifier = document.getElementById('admin-login-email').value.trim().toLowerCase();
+            const password = document.getElementById('admin-login-password').value;
+            const rememberEl = document.getElementById('admin-login-remember');
+            const remember = rememberEl ? rememberEl.checked : true;
+
+            setTopLoader(45, true);
+            setGlobalLoader(true, 'Memverifikasi akun Administrator...');
+
+            try {
+                if (API_URL && API_URL.trim() !== '') {
+                    const res = await fetch(API_URL.trim(), {
+                        method: 'POST',
+                        headers: { 'Content-Type': 'text/plain;charset=utf-8' },
+                        body: JSON.stringify({ action: 'loginAdmin', payload: { identifier, password } })
+                    });
+                    const result = await parseJsonResponseSafe(res);
+                    if (!result || result.status !== 'ok' || !result.user || String(result.user.role || '').toLowerCase() !== 'admin') {
+                        throw new Error((result && result.message) || 'Akses ditolak: Hanya akun dengan peran Administrator yang dapat masuk.');
+                    }
+                    if (result.db) {
+                        db = { ...db, ...result.db };
+                        saveDatabase();
+                    }
+                    setTopLoader(100, true);
+                    setTimeout(() => setTopLoader(0, false), 200);
+                    setGlobalLoader(false);
+                    completeLogin({ ...result.user, role: 'admin', token: result.token || '' }, remember, true);
+                    return;
+                }
+
+                await new Promise(r => setTimeout(r, 200));
+                const staff = (db.users || []).find(u =>
+                    String(u.email || '').trim().toLowerCase() === identifier ||
+                    String(u.nip || '').trim().toLowerCase() === identifier ||
+                    String(u.id || '').trim().toLowerCase() === identifier
+                );
+                if (staff && String(staff.role || 'guru').trim().toLowerCase() !== 'admin') {
+                    throw new Error('Akses ditolak: Login Administrator hanya berlaku untuk akun dengan peran Admin. Guru silakan masuk melalui Login Guru (belajar.id).');
+                }
+                if (staff && String(staff.password || '') === password) {
+                    setTopLoader(100, true);
+                    setTimeout(() => setTopLoader(0, false), 200);
+                    setGlobalLoader(false);
+                    completeLogin({ ...staff, role: 'admin' }, remember, true);
+                    return;
+                }
+
+                throw new Error('Akun Administrator tidak ditemukan atau kata sandi salah.');
             } catch (err) {
                 setTopLoader(0, false);
                 setGlobalLoader(false);
@@ -2051,12 +2296,19 @@
             document.getElementById('login-view').classList.add('hidden');
             document.getElementById('app-shell').classList.remove('hidden');
 
+            // Tombol Ganti Sandi tampil untuk Administrator & Siswa (Guru memakai Google belajar.id)
+            const canChangePassword = currentUser.role === 'admin' || currentUser.role === 'siswa';
+            const cpBtn = document.getElementById('btn-change-password');
+            const syncBtn = document.getElementById('btn-sidebar-sync');
+            if (cpBtn) cpBtn.classList.toggle('hidden', !canChangePassword);
+            if (syncBtn) syncBtn.classList.toggle('col-span-2', !canChangePassword);
+
             updateSemesterLabels();
             document.getElementById('user-name').textContent = currentUser.nama;
             document.getElementById('user-sub').textContent = currentUser.role === 'admin'
                 ? 'Administrator • Kelola Data Master'
                 : (currentUser.role === 'guru'
-                    ? `NIP: ${currentUser.nip || '-'} • Guru Pengampu`
+                    ? (currentUser.email || `NIP: ${currentUser.nip || '-'} • Guru Pengampu`)
                     : `NISN: ${currentUser.nisn} • ${currentUser.rombel}`);
 
             renderUserAvatar(currentUser);
@@ -2126,7 +2378,12 @@
         }
 
         function openChangePasswordModal() {
-            openModal('Ganti Kata Sandi Akun', `
+            if (!currentUser || (currentUser.role !== 'admin' && currentUser.role !== 'siswa')) {
+                showToast('Akun Guru menggunakan Google belajar.id dan tidak memakai kata sandi lokal.', 'info');
+                return;
+            }
+            const titleLabel = currentUser.role === 'admin' ? 'Ganti Kata Sandi Administrator' : 'Ganti Kata Sandi Siswa';
+            openModal(titleLabel, `
                 <form onsubmit="handleChangePassword(event)" class="space-y-3">
                     <div>
                         <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Kata Sandi Lama</label>
@@ -2176,6 +2433,10 @@
 
         async function handleChangePassword(e) {
             e.preventDefault();
+            if (!currentUser || (currentUser.role !== 'admin' && currentUser.role !== 'siswa')) {
+                showToast('Akun Guru menggunakan Google belajar.id dan tidak memakai kata sandi lokal.', 'error');
+                return;
+            }
             const oldPassword = document.getElementById('cp-old').value;
             const newPassword = document.getElementById('cp-new').value;
             const confirmPassword = document.getElementById('cp-confirm').value;
@@ -2195,10 +2456,10 @@
                 loadingText: 'Memperbarui kata sandi...',
                 localMutator: () => {
                     if (!isServerConnected()) {
-                        if (currentUser.role === 'guru' || currentUser.role === 'admin') {
-                            const g = db.users.find(u => u.id === currentUser.id);
+                        if (currentUser.role === 'admin') {
+                            const g = db.users.find(u => u.id === currentUser.id && u.role === 'admin');
                             if (g) g.password = newPassword;
-                        } else {
+                        } else if (currentUser.role === 'siswa') {
                             const s = db.master_siswa.find(x => x.nisn === currentUser.nisn);
                             if (s) s.password = newPassword;
                         }
@@ -2247,7 +2508,7 @@
                 btnWrap.innerHTML = '';
                 btnWrap.classList.add('hidden');
                 hintEl.classList.remove('hidden');
-                hintEl.innerHTML = 'Login Akun <strong>belajar.id</strong> siap diaktifkan. Tempel <strong>OAuth 2.0 Web Client ID</strong> ke variabel <code class="font-mono text-[10px]">GOOGLE_CLIENT_ID</code> di <strong>index.html</strong> &amp; <strong>Kode.gs</strong>.';
+                hintEl.innerHTML = 'Login Guru <strong>belajar.id</strong> siap diaktifkan. Tempel <strong>OAuth 2.0 Web Client ID</strong> ke variabel <code class="font-mono text-[10px]">GOOGLE_CLIENT_ID</code> di <strong>index.html</strong> &amp; <strong>Kode.gs</strong>.';
                 return;
             }
 
@@ -2255,7 +2516,7 @@
                 btnWrap.innerHTML = '';
                 btnWrap.classList.add('hidden');
                 hintEl.classList.remove('hidden');
-                hintEl.innerHTML = 'Login Akun <strong>belajar.id</strong> aktif otomatis saat aplikasi dibuka lewat HTTPS (<strong>https://d12ksbt.github.io/lms-merdeka/</strong>).';
+                hintEl.innerHTML = 'Tombol Google <strong>belajar.id</strong> aktif otomatis saat aplikasi dibuka lewat HTTPS (<strong>https://d12ksbt.github.io/lms-merdeka/</strong>).';
                 return;
             }
 
@@ -2265,7 +2526,7 @@
                 } else {
                     btnWrap.classList.add('hidden');
                     hintEl.classList.remove('hidden');
-                    hintEl.textContent = 'Layanan Google Sign-In sedang tidak tersedia. Gunakan login manual di atas.';
+                    hintEl.textContent = 'Layanan Google Sign-In sedang tidak tersedia. Periksa koneksi internet lalu muat ulang halaman.';
                 }
                 return;
             }
@@ -2294,7 +2555,7 @@
                     width: Math.min(360, Math.max(240, (btnWrap.parentElement && btnWrap.parentElement.clientWidth) || 320))
                 });
                 hintEl.classList.remove('hidden');
-                hintEl.innerHTML = 'Pilih akun <strong>@guru.smk.belajar.id</strong> / <strong>*.belajar.id</strong> Anda pada jendela Google.';
+                hintEl.innerHTML = 'Pilih akun <strong>@guru.smk.belajar.id</strong> Anda pada jendela Google.';
             } catch (err) {
                 console.warn('Google Sign-In init gagal:', err);
                 btnWrap.classList.add('hidden');
@@ -2317,7 +2578,7 @@
             const remember = rememberEl ? rememberEl.checked : true;
 
             setTopLoader(45, true);
-            setGlobalLoader(true, 'Memverifikasi akun belajar.id...');
+            setGlobalLoader(true, 'Memverifikasi akun Guru belajar.id...');
 
             try {
                 const res = await fetch(API_URL.trim(), {
@@ -2329,6 +2590,7 @@
                     })
                 });
                 const result = await parseJsonResponseSafe(res);
+
                 if (!result || result.status !== 'ok' || !result.user) {
                     throw new Error((result && result.message) || 'Gagal masuk menggunakan akun belajar.id.');
                 }
@@ -2339,7 +2601,10 @@
                 setTopLoader(100, true);
                 setTimeout(() => setTopLoader(0, false), 200);
                 setGlobalLoader(false);
-                completeLogin({ ...result.user, token: result.token || '' }, remember, true);
+                await completeLogin({ ...result.user, token: result.token || '' }, remember, true);
+                if (result.autoRegistered) {
+                    showToast(`Akun belajar.id Anda otomatis terdaftar sebagai Guru (${result.user.id}).`, 'success');
+                }
             } catch (err) {
                 setTopLoader(0, false);
                 setGlobalLoader(false);
@@ -2359,7 +2624,6 @@
             authToken = '';
             selectedAmpuanId = null;
             selectedSiswaAmpuanId = '';
-            togglePasswordVisibility(true);
             localStorage.removeItem(SESSION_KEY);
             sessionStorage.removeItem(SESSION_KEY);
             if (isServerConnected()) {
@@ -2368,7 +2632,7 @@
             }
             document.getElementById('app-shell').classList.add('hidden');
             document.getElementById('login-view').classList.remove('hidden');
-            initGoogleSignIn();
+            switchLoginMode('picker');
             if (!silent) showToast('Anda telah keluar dari sistem.', 'info');
             if (isServerConnected()) fetchLiveAmpuanFromServer(false, true);
         }
@@ -6054,7 +6318,7 @@
                         </button>
                         <button onclick="openAdminMasterTab('guru')" class="px-3 py-2 bg-white border border-slate-300 hover:border-[#217346] hover:bg-[#eef7f1] text-left rounded-[2px] transition">
                             <div class="text-xs font-bold text-[#217346]">Akun Guru &amp; Admin</div>
-                            <div class="text-[10px] text-slate-500 mt-0.5">Kelola akun &amp; reset sandi</div>
+                            <div class="text-[10px] text-slate-500 mt-0.5">Kelola belajar.id &amp; admin</div>
                         </button>
                     </div>
                 </div>
@@ -6122,7 +6386,7 @@
             const filteredSiswa = siswaList.filter(s => {
                 const rombelOk = masterSiswaFilterRombel === 'ALL' || String(s.rombel).trim().toLowerCase() === String(masterSiswaFilterRombel).trim().toLowerCase();
                 const q = String(masterSiswaSearch || '').trim().toLowerCase();
-                const searchOk = !q || String(s.nama).toLowerCase().includes(q) || String(s.nisn).toLowerCase().includes(q);
+                const searchOk = !q || String(s.nama).toLowerCase().includes(q) || String(s.nisn).toLowerCase().includes(q) || String(s.email || '').toLowerCase().includes(q);
                 return rombelOk && searchOk;
             });
 
@@ -6275,18 +6539,20 @@
                                         <th class="text-left">NISN</th>
                                         <th class="text-left">Nama Lengkap</th>
                                         <th class="text-center">Rombel</th>
+                                        <th class="text-center">Terakhir Login</th>
                                         <th class="text-center">Aksi</th>
                                     </tr>
                                 </thead>
                                 <tbody>
                                     ${filteredSiswa.length === 0 ? `
-                                        <tr><td colspan="5" class="text-center py-6 text-slate-400">Tidak ada data siswa yang sesuai filter.</td></tr>
+                                        <tr><td colspan="6" class="text-center py-6 text-slate-400">Tidak ada data siswa yang sesuai filter.</td></tr>
                                     ` : filteredSiswa.map((s, idx) => `
                                         <tr>
                                             <td class="excel-row-num">${idx + 1}</td>
                                             <td class="font-mono text-xs text-slate-600">${s.nisn}</td>
                                             <td class="font-bold text-slate-800">${s.nama}</td>
                                             <td class="text-center font-semibold text-[#217346]">${s.rombel}</td>
+                                            <td class="text-center text-[11px] text-slate-500">${s.last_login || '-'}</td>
                                             <td class="text-center whitespace-nowrap space-x-1">
                                                 <button onclick="openSiswaFormModal('${s.nisn}')" class="px-2 py-0.5 bg-amber-50 border border-amber-300 text-amber-800 text-[11px] font-bold rounded-[2px]">Edit / Reset Sandi</button>
                                                 <button onclick="handleDeleteMasterSiswa('${s.nisn}')" class="px-2 py-0.5 bg-rose-50 border border-rose-300 text-rose-700 text-[11px] font-bold rounded-[2px]">Hapus</button>
@@ -6312,7 +6578,7 @@
                                         <th class="text-center">Peran</th>
                                         <th class="text-left">NIP / Username</th>
                                         <th class="text-left">Nama Lengkap</th>
-                                        <th class="text-left">Email</th>
+                                        <th class="text-left">Email &amp; Aktivitas Login</th>
                                         <th class="text-center">Aksi</th>
                                     </tr>
                                 </thead>
@@ -6336,9 +6602,12 @@
                                                         <span>${g.nama} ${g.id === currentUser.id ? '<span class="px-1.5 py-0.5 bg-[#e6f4ea] text-[#217346] text-[9px] font-bold ml-1">ANDA</span>' : ''}</span>
                                                     </div>
                                                 </td>
-                                                <td class="text-xs text-slate-600">${g.email || '-'}</td>
+                                                <td class="text-xs text-slate-600">
+                                                    <div>${g.email || '-'}</div>
+                                                    ${g.last_login ? `<div class="text-[10px] text-slate-400">Terakhir login: ${g.last_login}</div>` : ''}
+                                                </td>
                                                 <td class="text-center whitespace-nowrap space-x-1">
-                                                    <button onclick="openGuruFormModal('${g.id}')" class="px-2 py-0.5 bg-amber-50 border border-amber-300 text-amber-800 text-[11px] font-bold rounded-[2px]">Edit / Reset Sandi</button>
+                                                    <button onclick="openGuruFormModal('${g.id}')" class="px-2 py-0.5 bg-amber-50 border border-amber-300 text-amber-800 text-[11px] font-bold rounded-[2px]">${isAdminRow ? 'Edit / Sandi' : 'Edit'}</button>
                                                     ${g.id !== currentUser.id ? `<button onclick="handleDeleteMasterGuru('${g.id}')" class="px-2 py-0.5 bg-rose-50 border border-rose-300 text-rose-700 text-[11px] font-bold rounded-[2px]">Hapus</button>` : ''}
                                                 </td>
                                             </tr>
@@ -6531,7 +6800,7 @@
                             db.master_siswa[idx].rombel = rombel;
                             if (password) db.master_siswa[idx].password = password;
                         } else {
-                            db.master_siswa.push({ nisn, nama, rombel, password: password || '123456' });
+                            db.master_siswa.push({ nisn, nama, rombel, password: password || '123456', last_login: '' });
                         }
                     }
                 }
@@ -6550,7 +6819,7 @@
                         <code class="px-1.5 py-0.5 bg-slate-100 border border-slate-300 font-mono text-[10px]">NISN, Nama Lengkap, Rombel</code>
                     </p>
                     <textarea id="bulk-siswa-text" required rows="7" placeholder="0081234569, Budi Hartono, X TJKT 1&#10;0081234570, Sari Dewi, X TJKT 1" class="w-full px-2.5 py-2 text-xs font-mono flat-input"></textarea>
-                    <p class="text-[10px] text-slate-500">Kata sandi awal siswa baru otomatis <strong>123456</strong>. Jika NISN sudah ada, nama &amp; rombel akan diperbarui.</p>
+                    <p class="text-[10px] text-slate-500">Kata sandi awal siswa baru otomatis <strong>123456</strong>. Jika NISN sudah ada, nama &amp; rombel diperbarui tanpa mereset sandi siswa.</p>
                     <div class="flex justify-end gap-2 pt-1">
                         <button type="button" onclick="closeModal()" class="px-3.5 py-1.5 border border-slate-300 bg-white text-slate-700 text-xs font-semibold rounded-[2px]">Batal</button>
                         <button type="submit" class="px-3.5 py-1.5 bg-[#217346] text-white text-xs font-bold rounded-[2px]">Import Sekarang</button>
@@ -6590,8 +6859,12 @@
                     } else {
                         items.forEach(it => {
                             const idx = db.master_siswa.findIndex(s => s.nisn === it.nisn);
-                            if (idx !== -1) { db.master_siswa[idx].nama = it.nama; db.master_siswa[idx].rombel = it.rombel; }
-                            else db.master_siswa.push({ ...it, password: '123456' });
+                            if (idx !== -1) {
+                                db.master_siswa[idx].nama = it.nama;
+                                db.master_siswa[idx].rombel = it.rombel;
+                            } else {
+                                db.master_siswa.push({ ...it, password: '123456', last_login: '' });
+                            }
                         });
                     }
                 }
@@ -6630,6 +6903,18 @@
             }
         }
 
+        function toggleGuruModalRoleFields() {
+            const roleEl = document.getElementById('mguru-role');
+            const passWrap = document.getElementById('mguru-pass-wrap');
+            const guruNote = document.getElementById('mguru-belajar-note');
+            const emailEl = document.getElementById('mguru-email');
+            if (!roleEl) return;
+            const isAdmin = roleEl.value === 'admin';
+            if (passWrap) passWrap.classList.toggle('hidden', !isAdmin);
+            if (guruNote) guruNote.classList.toggle('hidden', isAdmin);
+            if (emailEl) emailEl.required = !isAdmin;
+        }
+
         function openGuruFormModal(editId = '') {
             const existing = editId ? (db.users || []).find(u => String(u.id) === String(editId)) : null;
             const currentRole = existing && String(existing.role || 'guru').trim().toLowerCase() === 'admin' ? 'admin' : 'guru';
@@ -6642,7 +6927,7 @@
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Peran / Role</label>
-                            <select id="mguru-role" class="w-full px-2.5 py-1.5 text-xs flat-input font-semibold">
+                            <select id="mguru-role" onchange="toggleGuruModalRoleFields()" class="w-full px-2.5 py-1.5 text-xs flat-input font-semibold">
                                 <option value="guru" ${currentRole === 'guru' ? 'selected' : ''}>Guru Pengampu</option>
                                 <option value="admin" ${currentRole === 'admin' ? 'selected' : ''}>Administrator</option>
                             </select>
@@ -6650,17 +6935,20 @@
                     </div>
                     <div class="grid grid-cols-1 sm:grid-cols-2 gap-2.5">
                         <div>
-                            <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">NIP / Username Login</label>
+                            <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">NIP / Username Admin</label>
                             <input type="text" id="mguru-nip" value="${existing ? (existing.nip || '') : ''}" placeholder="NIP Guru atau username admin" class="w-full px-2.5 py-1.5 text-xs flat-input">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Email Login (belajar.id)</label>
-                            <input type="email" id="mguru-email" value="${existing ? (existing.email || '') : ''}" placeholder="nama@guru.smk.belajar.id" class="w-full px-2.5 py-1.5 text-xs flat-input">
+                            <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Email (belajar.id)</label>
+                            <input type="email" id="mguru-email" ${currentRole !== 'admin' ? 'required' : ''} value="${existing ? (existing.email || '') : ''}" placeholder="nama@guru.smk.belajar.id" class="w-full px-2.5 py-1.5 text-xs flat-input">
                         </div>
                     </div>
-                    <div>
-                        <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">${existing ? 'Reset Kata Sandi (Kosongkan jika tetap)' : 'Kata Sandi Awal (Default: 123456)'}</label>
-                        <input type="text" id="mguru-pass" placeholder="${existing ? 'Biarkan kosong bila tetap' : '123456'}" class="w-full px-2.5 py-1.5 text-xs flat-input">
+                    <div id="mguru-belajar-note" class="${currentRole === 'admin' ? 'hidden' : ''} p-2.5 bg-[#f5fbf7] border border-[#a3cfbb] text-[11px] text-slate-700 rounded-[2px]">
+                        Akun <strong>Guru</strong> masuk 100% menggunakan Google <strong>belajar.id</strong> tanpa kata sandi manual (dan otomatis terdaftar saat login pertama).
+                    </div>
+                    <div id="mguru-pass-wrap" class="${currentRole === 'admin' ? '' : 'hidden'}">
+                        <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">${existing ? 'Reset Kata Sandi Administrator (Kosongkan jika tetap)' : 'Kata Sandi Administrator (Default: admin123)'}</label>
+                        <input type="text" id="mguru-pass" placeholder="${existing ? 'Biarkan kosong bila tetap' : 'admin123'}" class="w-full px-2.5 py-1.5 text-xs flat-input">
                     </div>
                     <div class="flex justify-end gap-2 pt-2">
                         <button type="button" onclick="closeModal()" class="px-3.5 py-1.5 border border-slate-300 bg-white text-slate-700 text-xs font-semibold rounded-[2px]">Batal</button>
@@ -6673,14 +6961,24 @@
         async function handleSaveMasterGuru(e, editId = '') {
             e.preventDefault();
             const roleVal = document.getElementById('mguru-role').value === 'admin' ? 'admin' : 'guru';
+            const passEl = document.getElementById('mguru-pass');
             const payload = {
                 id: editId,
                 nama: document.getElementById('mguru-nama').value.trim(),
                 nip: document.getElementById('mguru-nip').value.trim(),
-                email: document.getElementById('mguru-email').value.trim(),
-                password: document.getElementById('mguru-pass').value.trim(),
+                email: document.getElementById('mguru-email').value.trim().toLowerCase(),
+                password: roleVal === 'admin' && passEl ? passEl.value.trim() : '',
                 role: roleVal
             };
+
+            if (roleVal === 'guru' && !payload.email) {
+                showToast('Email belajar.id wajib diisi untuk akun Guru.', 'warning');
+                return;
+            }
+            if (roleVal === 'admin' && !payload.nip && !payload.email) {
+                showToast('Username atau Email wajib diisi untuk akun Administrator.', 'warning');
+                return;
+            }
 
             // Cegah penurunan peran admin terakhir di mode offline/online sebelum kirim
             if (editId && roleVal !== 'admin') {
@@ -6704,13 +7002,23 @@
                         const idx = db.users.findIndex(u => u.id === editId);
                         if (idx !== -1) {
                             const updated = { ...db.users[idx], nama: payload.nama, nip: payload.nip, email: payload.email, role: payload.role };
-                            if (payload.password) updated.password = payload.password;
+                            if (payload.role === 'admin' && payload.password) updated.password = payload.password;
+                            if (payload.role !== 'admin') delete updated.password;
                             db.users[idx] = updated;
                         }
                     } else {
                         const prefix = payload.role === 'admin' ? 'ADM-' : 'GRU-';
                         const nextNum = String(db.users.length + 1).padStart(2, '0');
-                        db.users.push({ id: prefix + nextNum, nama: payload.nama, nip: payload.nip, email: payload.email, password: payload.password || '123456', role: payload.role });
+                        db.users.push({
+                            id: prefix + nextNum,
+                            nama: payload.nama,
+                            nip: payload.nip,
+                            email: payload.email,
+                            ...(payload.role === 'admin' ? { password: payload.password || 'admin123' } : {}),
+                            role: payload.role,
+                            foto_url: '',
+                            last_login: ''
+                        });
                     }
                 }
             });
