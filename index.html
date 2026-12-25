@@ -7,8 +7,8 @@
     <meta name="theme-color" content="#217346">
     <meta name="apple-mobile-web-app-capable" content="yes">
     <meta name="apple-mobile-web-app-status-bar-style" content="default">
-    <meta name="apple-mobile-web-app-title" content="MerdekaLMS">
-    <title>MerdekaLMS — SMK Negeri 1 Mondokan</title>
+    <meta name="apple-mobile-web-app-title" content="Merdeka LMS">
+    <title>Merdeka LMS</title>
 
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
@@ -638,7 +638,7 @@
                     <i data-lucide="smartphone" class="w-4 h-4"></i>
                 </div>
                 <div class="min-w-0">
-                    <div class="text-xs font-bold truncate">Pasang Aplikasi MerdekaLMS</div>
+                    <div class="text-xs font-bold truncate">Pasang Aplikasi Merdeka LMS</div>
                     <div class="text-[11px] text-emerald-100 truncate">SMK Negeri 1 Mondokan — Akses cepat langsung dari
                         perangkat Anda.</div>
                 </div>
@@ -669,9 +669,8 @@
                         <i data-lucide="table-2" class="w-4 h-4"></i>
                     </div>
                     <div class="min-w-0">
-                        <h1 class="text-sm font-bold leading-tight tracking-tight">MerdekaLMS</h1>
-                        <p class="text-[11px] text-emerald-100 truncate">SMK Negeri 1 Mondokan &bull; Kurikulum Merdeka
-                        </p>
+                        <h1 class="text-sm font-bold leading-tight tracking-tight">Merdeka LMS</h1>
+                        <p class="text-[11px] text-emerald-100 truncate">SMK Negeri 1 Mondokan</p>
                     </div>
                 </div>
                 <!-- Pengatur Tema & Ukuran Huruf di Halaman Login -->
@@ -712,47 +711,59 @@
                 <div id="role-picker-panel" class="space-y-3">
                     <div class="text-center pb-1">
                         <div class="text-xs font-bold text-slate-800 uppercase tracking-wide">Pilih Peran Masuk</div>
-                        <p class="text-[11px] text-slate-500 mt-0.5">Silakan pilih jenis akun Anda di SMK Negeri 1 Mondokan</p>
+                        <p class="text-[11px] text-slate-500 mt-0.5">Silakan pilih jenis akun Anda di SMK Negeri 1
+                            Mondokan</p>
                     </div>
 
                     <div class="space-y-2">
                         <!-- Pilihan 1: Login Siswa -->
                         <button type="button" id="btn-choose-siswa" onclick="switchLoginMode('siswa')"
                             class="w-full p-3 bg-white hover:bg-sky-50 border border-slate-300 hover:border-sky-600 rounded-[2px] text-left transition flex items-center gap-3 group">
-                            <div class="w-9 h-9 bg-sky-50 border border-sky-200 text-sky-700 flex items-center justify-center rounded-[2px] shrink-0">
+                            <div
+                                class="w-9 h-9 bg-sky-50 border border-sky-200 text-sky-700 flex items-center justify-center rounded-[2px] shrink-0">
                                 <i data-lucide="user-round" class="w-4 h-4"></i>
                             </div>
                             <div class="min-w-0 flex-1">
                                 <div class="text-xs font-bold text-slate-800 group-hover:text-sky-700">Login Siswa</div>
-                                <div class="text-[11px] text-slate-500 truncate">Masuk menggunakan NISN / Username &amp; Kata Sandi</div>
+                                <div class="text-[11px] text-slate-500 truncate">Gunakan NISN / Username &amp;
+                                    Kata Sandi</div>
                             </div>
-                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-sky-700 shrink-0"></i>
+                            <i data-lucide="chevron-right"
+                                class="w-4 h-4 text-slate-400 group-hover:text-sky-700 shrink-0"></i>
                         </button>
 
                         <!-- Pilihan 2: Login Guru (belajar.id) -->
                         <button type="button" id="btn-choose-guru" onclick="switchLoginMode('guru')"
                             class="w-full p-3 bg-white hover:bg-[#eef7f1] border border-slate-300 hover:border-[#217346] rounded-[2px] text-left transition flex items-center gap-3 group">
-                            <div class="w-9 h-9 bg-[#e6f4ea] border border-[#a3cfbb] text-[#217346] flex items-center justify-center rounded-[2px] shrink-0">
+                            <div
+                                class="w-9 h-9 bg-[#e6f4ea] border border-[#a3cfbb] text-[#217346] flex items-center justify-center rounded-[2px] shrink-0">
                                 <i data-lucide="graduation-cap" class="w-4 h-4"></i>
                             </div>
                             <div class="min-w-0 flex-1">
-                                <div class="text-xs font-bold text-slate-800 group-hover:text-[#217346]">Login Guru</div>
-                                <div class="text-[11px] text-slate-500 truncate">Masuk menggunakan akun Google <strong>belajar.id</strong></div>
+                                <div class="text-xs font-bold text-slate-800 group-hover:text-[#217346]">Login Guru
+                                </div>
+                                <div class="text-[11px] text-slate-500 truncate">Gunakan akun Google
+                                    <strong>belajar.id</strong>
+                                </div>
                             </div>
-                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-[#217346] shrink-0"></i>
+                            <i data-lucide="chevron-right"
+                                class="w-4 h-4 text-slate-400 group-hover:text-[#217346] shrink-0"></i>
                         </button>
 
                         <!-- Pilihan 3: Login Administrator -->
                         <button type="button" id="btn-choose-admin" onclick="switchLoginMode('admin')"
                             class="w-full p-3 bg-white hover:bg-indigo-50 border border-slate-300 hover:border-indigo-600 rounded-[2px] text-left transition flex items-center gap-3 group">
-                            <div class="w-9 h-9 bg-indigo-50 border border-indigo-200 text-indigo-700 flex items-center justify-center rounded-[2px] shrink-0">
+                            <div
+                                class="w-9 h-9 bg-indigo-50 border border-indigo-200 text-indigo-700 flex items-center justify-center rounded-[2px] shrink-0">
                                 <i data-lucide="shield-check" class="w-4 h-4"></i>
                             </div>
                             <div class="min-w-0 flex-1">
-                                <div class="text-xs font-bold text-slate-800 group-hover:text-indigo-700">Login Administrator</div>
-                                <div class="text-[11px] text-slate-500 truncate">Khusus Admin sekolah (Username &amp; Kata Sandi)</div>
+                                <div class="text-xs font-bold text-slate-800 group-hover:text-indigo-700">Login
+                                    Administrator</div>
+                                <div class="text-[11px] text-slate-500 truncate">Khusus Admin sekolah</div>
                             </div>
-                            <i data-lucide="chevron-right" class="w-4 h-4 text-slate-400 group-hover:text-indigo-700 shrink-0"></i>
+                            <i data-lucide="chevron-right"
+                                class="w-4 h-4 text-slate-400 group-hover:text-indigo-700 shrink-0"></i>
                         </button>
                     </div>
                 </div>
@@ -770,22 +781,26 @@
                         </button>
                     </div>
 
-                    <div class="p-2.5 bg-sky-50 border border-sky-200 rounded-[2px] text-[11px] text-sky-900 leading-relaxed">
-                        Masuk menggunakan <strong>NISN / Username</strong> dan <strong>Kata Sandi</strong> yang diberikan sekolah.
+                    <div
+                        class="p-2.5 bg-sky-50 border border-sky-200 rounded-[2px] text-[11px] text-sky-900 leading-relaxed">
+                        Masukkan <strong>NISN / Username</strong> dan <strong>Kata Sandi.</strong>
                     </div>
 
                     <form id="siswa-login-form" onsubmit="handleSiswaLogin(event)" class="space-y-3">
                         <div>
-                            <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">NISN / Username Siswa</label>
+                            <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">NISN / Username
+                                Siswa</label>
                             <input type="text" id="siswa-login-identifier" required placeholder="Contoh: 0081234561"
                                 class="w-full px-3 py-2 text-xs flat-input">
                         </div>
                         <div>
                             <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Kata Sandi</label>
                             <div class="relative">
-                                <input type="password" id="siswa-login-password" required placeholder="Masukkan kata sandi siswa"
+                                <input type="password" id="siswa-login-password" required
+                                    placeholder="Masukkan kata sandi siswa"
                                     class="w-full pl-3 pr-9 py-2 text-xs flat-input">
-                                <button type="button" id="toggle-siswa-password-btn" onclick="toggleSiswaPasswordVisibility()"
+                                <button type="button" id="toggle-siswa-password-btn"
+                                    onclick="toggleSiswaPasswordVisibility()"
                                     class="absolute inset-y-0 right-0 px-2.5 flex items-center text-slate-500 hover:text-[#217346] transition"
                                     title="Tampilkan kata sandi" aria-label="Tampilkan kata sandi" aria-pressed="false">
                                     <span id="siswa-pass-eye-show" class="flex items-center">
@@ -798,7 +813,8 @@
                             </div>
                         </div>
                         <label class="flex items-center gap-2 cursor-pointer select-none pt-0.5">
-                            <input type="checkbox" id="siswa-login-remember" checked class="accent-[#217346] w-3.5 h-3.5">
+                            <input type="checkbox" id="siswa-login-remember" checked
+                                class="accent-[#217346] w-3.5 h-3.5">
                             <span class="text-xs text-slate-600">Tetap masuk otomatis (Auto Login)</span>
                         </label>
                         <button type="submit"
@@ -821,8 +837,10 @@
                         </button>
                     </div>
 
-                    <div class="p-3 bg-[#f5fbf7] border border-[#a3cfbb] rounded-[2px] text-[11px] text-slate-700 leading-relaxed">
-                        Guru SMK Negeri 1 Mondokan masuk menggunakan akun Google <strong>@guru.smk.belajar.id</strong>. Akun guru baru akan terdaftar otomatis saat login pertama.
+                    <div
+                        class="p-3 bg-[#f5fbf7] border border-[#a3cfbb] rounded-[2px] text-[11px] text-slate-700 leading-relaxed">
+                        Guru SMK Negeri 1 Mondokan masuk menggunakan akun Google <strong>@guru.smk.belajar.id</strong>.
+                        Akun guru baru akan terdaftar otomatis saat login pertama.
                     </div>
 
                     <div id="google-signin-section" class="space-y-2.5">
@@ -851,22 +869,29 @@
                         </button>
                     </div>
 
-                    <div class="p-2.5 bg-indigo-50 border border-indigo-200 rounded-[2px] text-[11px] text-indigo-900 leading-relaxed">
-                        Halaman ini hanya dapat dimasuki oleh akun dengan peran <strong>Administrator</strong> di database.
+                    <div
+                        class="p-2.5 bg-indigo-50 border border-indigo-200 rounded-[2px] text-[11px] text-indigo-900 leading-relaxed">
+                        Halaman ini hanya dapat dimasuki oleh akun dengan peran <strong>Administrator</strong> di
+                        database.
                     </div>
 
                     <form id="admin-login-form" onsubmit="handleAdminLogin(event)" class="space-y-3">
                         <div>
-                            <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Username / Email Administrator</label>
-                            <input type="text" id="admin-login-email" required placeholder="Masukkan username atau email admin"
+                            <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Username / Email
+                                Administrator</label>
+                            <input type="text" id="admin-login-email" required
+                                placeholder="Masukkan username atau email admin"
                                 class="w-full px-3 py-2 text-xs flat-input">
                         </div>
                         <div>
-                            <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Kata Sandi Administrator</label>
+                            <label class="block text-[11px] font-bold text-slate-600 uppercase mb-1">Kata Sandi
+                                Administrator</label>
                             <div class="relative">
-                                <input type="password" id="admin-login-password" required placeholder="Masukkan kata sandi admin"
+                                <input type="password" id="admin-login-password" required
+                                    placeholder="Masukkan kata sandi admin"
                                     class="w-full pl-3 pr-9 py-2 text-xs flat-input">
-                                <button type="button" id="toggle-admin-password-btn" onclick="toggleAdminPasswordVisibility()"
+                                <button type="button" id="toggle-admin-password-btn"
+                                    onclick="toggleAdminPasswordVisibility()"
                                     class="absolute inset-y-0 right-0 px-2.5 flex items-center text-slate-500 hover:text-[#217346] transition"
                                     title="Tampilkan kata sandi" aria-label="Tampilkan kata sandi" aria-pressed="false">
                                     <span id="admin-pass-eye-show" class="flex items-center">
@@ -879,7 +904,8 @@
                             </div>
                         </div>
                         <label class="flex items-center gap-2 cursor-pointer select-none pt-0.5">
-                            <input type="checkbox" id="admin-login-remember" checked class="accent-[#217346] w-3.5 h-3.5">
+                            <input type="checkbox" id="admin-login-remember" checked
+                                class="accent-[#217346] w-3.5 h-3.5">
                             <span class="text-xs text-slate-600">Tetap masuk otomatis (Auto Login)</span>
                         </label>
                         <button type="submit"
@@ -910,7 +936,7 @@
                 <div class="flex items-center gap-2 min-w-0">
                     <i data-lucide="table-2" class="w-4 h-4 shrink-0"></i>
                     <div class="min-w-0">
-                        <div class="font-bold text-sm leading-none tracking-tight">MerdekaLMS</div>
+                        <div class="font-bold text-sm leading-none tracking-tight">Merdeka LMS</div>
                         <div class="text-[9.5px] text-emerald-100 truncate mt-0.5">SMK Negeri 1 Mondokan</div>
                     </div>
                 </div>
@@ -2619,7 +2645,7 @@
                 if (window.google && window.google.accounts && window.google.accounts.id) {
                     window.google.accounts.id.disableAutoSelect();
                 }
-            } catch (e) {}
+            } catch (e) { }
             currentUser = null;
             authToken = '';
             selectedAmpuanId = null;
@@ -2644,8 +2670,8 @@
                 if (isWebOrigin) {
                     const baseUrl = window.location.origin + window.location.pathname;
                     const manifest = {
-                        name: 'MerdekaLMS — SMK Negeri 1 Mondokan',
-                        short_name: 'MerdekaLMS',
+                        name: 'Merdeka LMS',
+                        short_name: 'Merdeka LMS',
                         start_url: baseUrl,
                         scope: baseUrl.replace(/[^/]+$/, ''),
                         display: 'standalone',
@@ -6596,9 +6622,9 @@
                                                 <td class="font-bold text-slate-800">
                                                     <div class="flex items-center gap-2">
                                                         ${g.foto_url && /^https?:\/\//i.test(g.foto_url)
-                        ? `<img src="${escapeAttr(g.foto_url)}" alt="" referrerpolicy="no-referrer" class="w-6 h-6 rounded-[2px] object-cover border border-slate-300 shrink-0">`
-                        : `<span class="w-6 h-6 bg-[#217346] text-white text-[10px] font-bold flex items-center justify-center rounded-[2px] shrink-0">${String(g.nama || 'U').trim().slice(0, 2).toUpperCase()}</span>`
-                    }
+                            ? `<img src="${escapeAttr(g.foto_url)}" alt="" referrerpolicy="no-referrer" class="w-6 h-6 rounded-[2px] object-cover border border-slate-300 shrink-0">`
+                            : `<span class="w-6 h-6 bg-[#217346] text-white text-[10px] font-bold flex items-center justify-center rounded-[2px] shrink-0">${String(g.nama || 'U').trim().slice(0, 2).toUpperCase()}</span>`
+                        }
                                                         <span>${g.nama} ${g.id === currentUser.id ? '<span class="px-1.5 py-0.5 bg-[#e6f4ea] text-[#217346] text-[9px] font-bold ml-1">ANDA</span>' : ''}</span>
                                                     </div>
                                                 </td>
