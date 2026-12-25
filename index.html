@@ -953,7 +953,7 @@
                         </button>
 
                         <!-- Pilihan 2: Login Guru (belajar.id) -->
-                        <button type="button" id="btn-choose-guru" onclick="handleChooseGuruLogin()"
+                        <button type="button" id="btn-choose-guru" onclick="switchLoginMode('guru')"
                             class="w-full p-3 bg-white hover:bg-[#eef7f1] border border-slate-300 hover:border-[#217346] rounded-[2px] text-left transition flex items-center gap-3 group">
                             <div
                                 class="w-9 h-9 bg-[#e6f4ea] border border-[#a3cfbb] text-[#217346] flex items-center justify-center rounded-[2px] shrink-0">
@@ -2803,127 +2803,6 @@
             } else {
                 avatarEl.textContent = initials;
             }
-        }
-
-        const PRODUCTION_APP_URL = 'https://d12ksbt.github.io/lms-merdeka/';
-
-        function isAndroidDevice() {
-            try {
-                return /\bAndroid\b/i.test(String(navigator.userAgent || ''));
-            } catch (e) {
-                return false;
-            }
-        }
-
-        function isIOSDevice() {
-            try {
-                const ua = String(navigator.userAgent || '');
-                return /iPhone|iPad|iPod/i.test(ua) || (navigator.platform === 'MacIntel' && navigator.maxTouchPoints > 1);
-            } catch (e) {
-                return false;
-            }
-        }
-
-        function isInAppWebView() {
-            try {
-                const search = String((window.location && window.location.search) || '');
-                if (/[?&]webview=1(?:&|$)/i.test(search)) return true;
-                const ua = String((navigator && navigator.userAgent) || '');
-                const isAndroidWv = /;\s*wv\)/i.test(ua) ||
-                    (/\bAndroid\b/i.test(ua) && /\bVersion\/\d+\.\d+\b/i.test(ua) && !/\bSamsungBrowser\b/i.test(ua));
-                const isIosWv = /(iPhone|iPod|iPad).*AppleWebKit(?!.*Safari)/i.test(ua);
-                const isKnownEmbedded = /\b(FBAN|FBAV|Instagram|Line|MicroMessenger|WebView)\b/i.test(ua);
-                return isAndroidWv || isIosWv || isKnownEmbedded;
-            } catch (e) {
-                return false;
-            }
-        }
-
-        function getCanonicalAppUrl() {
-            try {
-                const proto = String((window.location && window.location.protocol) || '').toLowerCase();
-                if (proto === 'https:' || proto === 'http:') {
-                    return window.location.origin + window.location.pathname;
-                }
-            } catch (e) { }
-            return PRODUCTION_APP_URL;
-        }
-
-        async function copyAppUrlSilently(targetUrl) {
-            try {
-                if (navigator.clipboard && typeof navigator.clipboard.writeText === 'function') {
-                    await navigator.clipboard.writeText(targetUrl);
-                    return true;
-                }
-            } catch (e) { }
-            try {
-                const ta = document.createElement('textarea');
-                ta.value = targetUrl;
-                ta.style.position = 'fixed';
-                ta.style.opacity = '0';
-                document.body.appendChild(ta);
-                ta.select();
-                document.execCommand('copy');
-                document.body.removeChild(ta);
-                return true;
-            } catch (e) {
-                return false;
-            }
-        }
-
-        function launchExternalBrowserForGuruLogin() {
-            const baseUrl = getCanonicalAppUrl();
-            const guruUrl = baseUrl + (baseUrl.includes('?') ? '&' : '?') + 'login=guru';
-            const scheme = guruUrl.toLowerCase().startsWith('http://') ? 'http' : 'https';
-            const stripped = guruUrl.replace(/^https?:\/\//i, '');
-
-            if (isAndroidDevice()) {
-                // Buka langsung di Google Chrome / browser default Android (membawa ?login=guru agar langsung ke pilih akun belajar.id)
-                const intentUrl = `intent://${stripped}#Intent;scheme=${scheme};action=android.intent.action.VIEW;category=android.intent.category.BROWSABLE;S.browser_fallback_url=${encodeURIComponent(guruUrl)};end`;
-                window.location.href = intentUrl;
-                setTimeout(async () => {
-                    if (document.visibilityState !== 'hidden') {
-                        const copied = await copyAppUrlSilently(guruUrl);
-                        showToast(
-                            copied
-                                ? 'WebView menahan pembukaan Chrome otomatis. Tautan login guru sudah disalin, silakan tempel di Chrome.'
-                                : 'Buka tautan ini di Google Chrome untuk login belajar.id: ' + guruUrl,
-                            'warning'
-                        );
-                    }
-                }, 1200);
-                return;
-            }
-
-            if (isIOSDevice()) {
-                // Buka langsung di Safari (iOS 15+)
-                window.location.href = `x-safari-${guruUrl}`;
-                setTimeout(async () => {
-                    if (document.visibilityState !== 'hidden') {
-                        const copied = await copyAppUrlSilently(guruUrl);
-                        showToast(
-                            copied
-                                ? 'WebView menahan pembukaan Safari otomatis. Tautan login guru sudah disalin, silakan tempel di Safari.'
-                                : 'Buka tautan ini di Safari untuk login belajar.id: ' + guruUrl,
-                            'warning'
-                        );
-                    }
-                }, 1200);
-                return;
-            }
-
-            // Fallback bila disimulasikan dari desktop (?webview=1)
-            copyAppUrlSilently(guruUrl).then(() => {
-                showToast('Pada HP (WebView Android/iOS), tombol ini langsung membuka Chrome / Safari ke halaman pilih email belajar.id.', 'info');
-            });
-        }
-
-        function handleChooseGuruLogin() {
-            if (isInAppWebView()) {
-                launchExternalBrowserForGuruLogin();
-                return;
-            }
-            switchLoginMode('guru');
         }
 
         function initGoogleSignIn(retryCount = 0) {
@@ -8305,18 +8184,6 @@
                 initPWA();
                 initGoogleSignIn();
                 await checkAutoLogin();
-                // Jika dibuka di Chrome/Safari lewat ?login=guru (dari WebView), langsung tampilkan panel Login Guru belajar.id
-                if (!currentUser && !isInAppWebView()) {
-                    const params = new URLSearchParams(String((window.location && window.location.search) || ''));
-                    if (String(params.get('login') || '').toLowerCase() === 'guru') {
-                        switchLoginMode('guru');
-                        try {
-                            if (window.history && typeof window.history.replaceState === 'function') {
-                                window.history.replaceState(null, document.title || 'Merdeka LMS', window.location.pathname);
-                            }
-                        } catch (e) { }
-                    }
-                }
             } finally {
                 hideBootLoader();
             }
