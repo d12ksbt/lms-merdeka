@@ -10,6 +10,15 @@
     <meta name="apple-mobile-web-app-title" content="Merdeka LMS">
     <title>Merdeka LMS</title>
 
+    <!-- Terapkan Tema Gelap seketika sebelum render agar tidak berkedip putih saat refresh -->
+    <script>
+        try {
+            if (localStorage.getItem('merdeka_lms_theme_v1') === 'dark') {
+                document.documentElement.classList.add('theme-dark');
+            }
+        } catch (e) { }
+    </script>
+
     <!-- Tailwind CSS CDN -->
     <script src="https://cdn.tailwindcss.com"></script>
     <!-- Google Fonts: Inter -->
@@ -528,10 +537,221 @@
         html.theme-dark ::-webkit-scrollbar-thumb:hover {
             background: #64748b;
         }
+
+        /* ===================================================================== */
+        /* BOOT / REFRESH SPLASH LOADER (CSS MANDIRI, TAMPIL SEBELUM TAILWIND)   */
+        /* ===================================================================== */
+        #app-boot-loader {
+            position: fixed;
+            inset: 0;
+            z-index: 9999;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            padding: 16px;
+            background-color: #f4f6f8;
+            color: #1e293b;
+            font-family: 'Inter', -apple-system, BlinkMacSystemFont, 'Segoe UI', sans-serif;
+            opacity: 1;
+            visibility: visible;
+            transition: opacity 0.26s ease, visibility 0.26s ease;
+        }
+
+        #app-boot-loader.boot-hidden {
+            opacity: 0;
+            visibility: hidden;
+            pointer-events: none;
+        }
+
+        .boot-loader-card {
+            width: 100%;
+            max-width: 340px;
+            background-color: #ffffff;
+            border: 1px solid #cbd5e1;
+            border-top: 3px solid #217346;
+            border-radius: 2px;
+            padding: 20px 22px;
+            box-shadow: 0 10px 28px -12px rgba(15, 23, 42, 0.16);
+        }
+
+        .boot-loader-brand {
+            display: flex;
+            align-items: center;
+            gap: 10px;
+            padding-bottom: 14px;
+            border-bottom: 1px solid #e2e8f0;
+            margin-bottom: 16px;
+        }
+
+        .boot-loader-icon {
+            width: 34px;
+            height: 34px;
+            background-color: #217346;
+            color: #ffffff;
+            border-radius: 2px;
+            display: flex;
+            align-items: center;
+            justify-content: center;
+            flex-shrink: 0;
+        }
+
+        .boot-loader-title {
+            font-size: 14px;
+            font-weight: 700;
+            color: #1e293b;
+            line-height: 1.2;
+        }
+
+        .boot-loader-sub {
+            font-size: 11px;
+            color: #64748b;
+            margin-top: 2px;
+        }
+
+        .boot-loader-status {
+            display: flex;
+            align-items: center;
+            gap: 11px;
+            margin-bottom: 12px;
+        }
+
+        .boot-spinner {
+            width: 22px;
+            height: 22px;
+            border-radius: 9999px;
+            border: 2.5px solid #d1e7dd;
+            border-top-color: #217346;
+            border-right-color: #217346;
+            animation: bootSpin 0.72s linear infinite;
+            flex-shrink: 0;
+        }
+
+        #app-boot-loader-text {
+            font-size: 12px;
+            font-weight: 600;
+            color: #334155;
+            line-height: 1.35;
+        }
+
+        .boot-bar-track {
+            width: 100%;
+            height: 4px;
+            background-color: #e2e8f0;
+            border-radius: 2px;
+            overflow: hidden;
+            position: relative;
+        }
+
+        .boot-bar-fill {
+            position: absolute;
+            top: 0;
+            bottom: 0;
+            width: 42%;
+            background: linear-gradient(90deg, #185c37, #217346, #34d399);
+            border-radius: 2px;
+            animation: bootSlide 1.25s cubic-bezier(0.4, 0, 0.2, 1) infinite;
+        }
+
+        .boot-loader-hint {
+            margin-top: 10px;
+            font-size: 10.5px;
+            color: #64748b;
+            text-align: center;
+        }
+
+        @keyframes bootSpin {
+            to {
+                transform: rotate(360deg);
+            }
+        }
+
+        @keyframes bootSlide {
+            0% {
+                left: -45%;
+            }
+            100% {
+                left: 105%;
+            }
+        }
+
+        /* Tema Gelap untuk Boot / Refresh Loader */
+        html.theme-dark #app-boot-loader {
+            background-color: #0f172a;
+            color: #e2e8f0;
+        }
+
+        html.theme-dark .boot-loader-card {
+            background-color: #1e293b;
+            border-color: #334155;
+            border-top-color: #4ade80;
+            box-shadow: 0 14px 32px -12px rgba(0, 0, 0, 0.55);
+        }
+
+        html.theme-dark .boot-loader-brand {
+            border-bottom-color: #334155;
+        }
+
+        html.theme-dark .boot-loader-title {
+            color: #f1f5f9;
+        }
+
+        html.theme-dark .boot-loader-sub,
+        html.theme-dark .boot-loader-hint {
+            color: #94a3b8;
+        }
+
+        html.theme-dark .boot-spinner {
+            border-color: #334155;
+            border-top-color: #4ade80;
+            border-right-color: #4ade80;
+        }
+
+        html.theme-dark #app-boot-loader-text {
+            color: #e2e8f0;
+        }
+
+        html.theme-dark .boot-bar-track {
+            background-color: #334155;
+        }
+
+        html.theme-dark .boot-bar-fill {
+            background: linear-gradient(90deg, #16a34a, #22c55e, #86efac);
+        }
     </style>
 </head>
 
 <body class="antialiased leading-snug">
+
+    <!-- ===================================================================== -->
+    <!-- BOOT / REFRESH SPLASH LOADER (TAMPIL OTOMATIS SAAT HALAMAN DI-REFRESH)-->
+    <!-- ===================================================================== -->
+    <div id="app-boot-loader" role="status" aria-live="polite" aria-label="Memuat MerdekaLMS">
+        <div class="boot-loader-card">
+            <div class="boot-loader-brand">
+                <div class="boot-loader-icon" aria-hidden="true">
+                    <svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"
+                        stroke-linecap="round" stroke-linejoin="round">
+                        <rect x="3" y="3" width="18" height="18" rx="2"></rect>
+                        <line x1="3" y1="9" x2="21" y2="9"></line>
+                        <line x1="3" y1="15" x2="21" y2="15"></line>
+                        <line x1="9" y1="3" x2="9" y2="21"></line>
+                    </svg>
+                </div>
+                <div>
+                    <div class="boot-loader-title">MerdekaLMS</div>
+                    <div class="boot-loader-sub">SMK Negeri 1 Mondokan &bull; Kurikulum Merdeka</div>
+                </div>
+            </div>
+            <div class="boot-loader-status">
+                <div class="boot-spinner" aria-hidden="true"></div>
+                <div id="app-boot-loader-text">Memuat aplikasi MerdekaLMS...</div>
+            </div>
+            <div class="boot-bar-track" aria-hidden="true">
+                <div class="boot-bar-fill"></div>
+            </div>
+            <div class="boot-loader-hint">Mohon tunggu sebentar, menyinkronkan data terbaru...</div>
+        </div>
+    </div>
 
     <!-- ===================================================================== -->
     <!-- TOP PROGRESS LOADER & OVERLAY PROSES DATA                             -->
@@ -2309,7 +2529,56 @@
             }
         }
 
-        async function completeLogin(userObj, remember, hasFreshDb = false) {
+        // =====================================================================
+        // BOOT / REFRESH SPLASH LOADER HELPERS
+        // =====================================================================
+        let bootLoaderHideTimer = null;
+        let bootLoaderSafetyTimer = null;
+
+        function setBootLoaderText(text) {
+            const txtEl = document.getElementById('app-boot-loader-text');
+            if (txtEl && text) txtEl.textContent = text;
+        }
+
+        function showBootLoader(text = 'Memuat aplikasi MerdekaLMS...') {
+            const el = document.getElementById('app-boot-loader');
+            if (!el) return;
+            if (bootLoaderHideTimer) {
+                clearTimeout(bootLoaderHideTimer);
+                bootLoaderHideTimer = null;
+            }
+            setBootLoaderText(text);
+            el.style.display = 'flex';
+            el.classList.remove('boot-hidden');
+        }
+
+        function hideBootLoader(immediate = false) {
+            const el = document.getElementById('app-boot-loader');
+            if (bootLoaderSafetyTimer) {
+                clearTimeout(bootLoaderSafetyTimer);
+                bootLoaderSafetyTimer = null;
+            }
+            if (!el) return;
+            if (immediate) {
+                el.classList.add('boot-hidden');
+                el.style.display = 'none';
+                return;
+            }
+            el.classList.add('boot-hidden');
+            if (bootLoaderHideTimer) clearTimeout(bootLoaderHideTimer);
+            bootLoaderHideTimer = setTimeout(() => {
+                if (el.classList.contains('boot-hidden')) {
+                    el.style.display = 'none';
+                }
+            }, 280);
+        }
+
+        // Pengaman agar splash loader tidak pernah tertahan selamanya jika jaringan terputus
+        bootLoaderSafetyTimer = setTimeout(() => {
+            hideBootLoader();
+        }, 20000);
+
+        async function completeLogin(userObj, remember, hasFreshDb = false, isBootRefresh = false) {
             currentUser = userObj;
             authToken = userObj.token || '';
             if (remember) {
@@ -2318,9 +2587,6 @@
                 sessionStorage.setItem(SESSION_KEY, JSON.stringify(userObj));
                 localStorage.removeItem(SESSION_KEY);
             }
-
-            document.getElementById('login-view').classList.add('hidden');
-            document.getElementById('app-shell').classList.remove('hidden');
 
             // Tombol Ganti Sandi tampil untuk Administrator & Siswa (Guru memakai Google belajar.id)
             const canChangePassword = currentUser.role === 'admin' || currentUser.role === 'siswa';
@@ -2339,45 +2605,58 @@
 
             renderUserAvatar(currentUser);
 
-            if (currentUser.role === 'admin') {
-                if (!hasFreshDb && isServerConnected()) {
-                    await fetchLiveAmpuanFromServer(false, true);
+            if (!hasFreshDb && isServerConnected()) {
+                if (isBootRefresh) {
+                    setBootLoaderText('Menyinkronkan data terbaru dari server...');
                 }
+                await fetchLiveAmpuanFromServer(false, true);
+            }
+
+            // Tampilkan shell aplikasi setelah data siap agar tidak tampil kosong saat refresh
+            document.getElementById('login-view').classList.add('hidden');
+            document.getElementById('app-shell').classList.remove('hidden');
+
+            if (currentUser.role === 'admin') {
+                if (isBootRefresh) setBootLoaderText('Menyiapkan Dashboard Administrator...');
                 currentPage = 'admin_dashboard';
                 renderSidebar();
                 renderCurrentPage();
-                showToast(`Selamat datang, ${currentUser.nama} (Administrator)!`, 'success');
-            } else if (currentUser.role === 'guru') {
-                // Pastikan data Kelas_Ampuan terbaru dari server dimuat lebih dulu saat auto-login
-                if (!hasFreshDb && isServerConnected()) {
-                    await fetchLiveAmpuanFromServer(false, true);
+                if (!isBootRefresh) {
+                    showToast(`Selamat datang, ${currentUser.nama} (Administrator)!`, 'success');
                 }
-
+            } else if (currentUser.role === 'guru') {
                 const classes = getTeacherClasses();
                 selectedAmpuanId = classes.length > 0 ? classes[0].id_ampuan : null;
 
                 if (classes.length === 0) {
+                    if (isBootRefresh) setBootLoaderText('Menyiapkan pengaturan kelas ampuan...');
                     currentPage = 'kelas_ampuan';
                     renderSidebar();
                     renderCurrentPage();
                     showToast('Silakan atur Mapel & Kelas Ampuan terlebih dahulu, lalu klik Simpan Pengaturan.', 'info');
                 } else {
+                    if (isBootRefresh) setBootLoaderText('Memeriksa buku kerja guru & lembar semester...');
                     currentPage = 'dashboard';
                     renderSidebar();
                     renderCurrentPage();
-                    await verifyTeacherWorkspaceAfterLogin({ createIfMissing: false });
+                    await verifyTeacherWorkspaceAfterLogin({ createIfMissing: false, useBootLoader: isBootRefresh });
                 }
             } else {
+                if (isBootRefresh) setBootLoaderText('Menyiapkan halaman belajar siswa...');
                 selectedSiswaAmpuanId = '';
                 currentPage = 'siswa_beranda';
                 renderSidebar();
                 renderCurrentPage();
-                if (!hasFreshDb) fetchLiveAmpuanFromServer(false);
-                showToast(`Selamat datang, ${currentUser.nama}!`, 'success');
+                if (!isBootRefresh) {
+                    showToast(`Selamat datang, ${currentUser.nama}!`, 'success');
+                }
             }
+
+            if (window.lucide) lucide.createIcons();
         }
 
-        function checkAutoLogin() {
+        async function checkAutoLogin() {
+            let loggedIn = false;
             try {
                 const raw = localStorage.getItem(SESSION_KEY) || sessionStorage.getItem(SESSION_KEY);
                 if (raw) {
@@ -2388,17 +2667,22 @@
                             sessionStorage.removeItem(SESSION_KEY);
                             showToast('Pembaruan keamanan diterapkan. Silakan masuk kembali.', 'info');
                         } else {
-                            completeLogin(user, Boolean(localStorage.getItem(SESSION_KEY)), false);
+                            setBootLoaderText(`Memuat sesi ${user.nama}...`);
+                            await completeLogin(user, Boolean(localStorage.getItem(SESSION_KEY)), false, true);
+                            loggedIn = true;
                             return;
                         }
                     }
                 }
+                updateSemesterLabels();
             } catch (e) {
                 localStorage.removeItem(SESSION_KEY);
                 sessionStorage.removeItem(SESSION_KEY);
+                updateSemesterLabels();
+            } finally {
+                hideBootLoader();
             }
-            updateSemesterLabels();
-            if (isServerConnected()) {
+            if (!loggedIn && isServerConnected()) {
                 fetchLiveAmpuanFromServer(false);
             }
         }
@@ -2965,15 +3249,17 @@
             return ws;
         }
 
-        async function verifyTeacherWorkspaceAfterLogin({ createIfMissing = false } = {}) {
+        async function verifyTeacherWorkspaceAfterLogin({ createIfMissing = false, useBootLoader = false } = {}) {
             if (!currentUser || currentUser.role !== 'guru') return null;
+            const statusMsg = createIfMissing
+                ? 'Menyimpan pengaturan & menyiapkan Spreadsheet Buku Kerja...'
+                : 'Memeriksa buku kerja guru & lembar semester berjalan...';
             setTopLoader(55, true);
-            setGlobalLoader(
-                true,
-                createIfMissing
-                    ? 'Menyimpan pengaturan & menyiapkan Spreadsheet Buku Kerja...'
-                    : 'Memeriksa buku kerja guru & lembar semester berjalan...'
-            );
+            if (useBootLoader) {
+                setBootLoaderText(statusMsg);
+            } else {
+                setGlobalLoader(true, statusMsg);
+            }
 
             try {
                 let ws = null;
@@ -3012,7 +3298,7 @@
 
                 setTopLoader(100, true);
                 setTimeout(() => setTopLoader(0, false), 220);
-                setGlobalLoader(false);
+                if (!useBootLoader) setGlobalLoader(false);
 
                 const status = (ws && ws.workbookStatus) || {};
 
@@ -7890,13 +8176,17 @@
         // =====================================================================
         // INISIALISASI SAAT HALAMAN DIMUAT
         // =====================================================================
-        window.onload = function () {
-            initTheme();
-            initFontSize();
-            lucide.createIcons();
-            initPWA();
-            initGoogleSignIn();
-            checkAutoLogin();
+        window.onload = async function () {
+            try {
+                initTheme();
+                initFontSize();
+                if (window.lucide) lucide.createIcons();
+                initPWA();
+                initGoogleSignIn();
+                await checkAutoLogin();
+            } finally {
+                hideBootLoader();
+            }
         };
     </script>
 </body>
